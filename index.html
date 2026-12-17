@@ -569,13 +569,7 @@ body :is(.pill,.chip,.featured-link,.mobile-inquiry,.public-menu-toggle,
 #catalog .card .product-details:not(:has(> .research-link)) > .coa-link {grid-row:5;}
 #catalog .card .vial-photo figcaption {padding-block:0;}
 
-#catalog .card .vial-photo:not(:hover) img {
-  transform:scale(1.35);
-  transform-origin:center center;
-}
-@media (hover:none), (pointer:coarse) {
-  #catalog .card .vial-photo img {transform:scale(1.35);transform-origin:center center;}
-}
+
 
 #catalog .card .vial-photo figcaption {
   margin-top:clamp(10px,2vh,20px);padding:0 3px;
@@ -655,7 +649,7 @@ body :is(.pill,.chip,.featured-link,.mobile-inquiry,.public-menu-toggle,
 #catalog .card .custom-vial-mockup {
   position:relative;display:block;margin-inline:auto;
   width:min(100%,clamp(76px,13vh,118px));aspect-ratio:1;
-  container-type:inline-size;transform:scale(1.35);transform-origin:center center;
+  container-type:inline-size;transform:none;transform-origin:center center;
 }
 #catalog .card .vial-photo .custom-vial-mockup img {
   position:static;width:100%;height:auto;aspect-ratio:1;margin:0;
@@ -693,7 +687,7 @@ body :is(.pill,.chip,.featured-link,.mobile-inquiry,.public-menu-toggle,
 }
 #catalog .card .vial-image-window > :is(img,.custom-vial-mockup) {
   grid-area:1 / 1;
-  transform:scale(1.35);
+  transform:none;
   transform-origin:center center;
   transition:transform .16s ease;
 }
@@ -761,6 +755,29 @@ body :is(.pill,.chip,.featured-link,.mobile-inquiry,.public-menu-toggle,
 @media(max-width:560px) {
   #catalog .card:has(> .product-details) {grid-template-columns:minmax(0,1fr);}
   #catalog .card .vial-image-window {max-width:180px;}
+}
+</style>
+
+<style>
+/* Normal photo state: fit the whole vial inside the square before magnifying. */
+#catalog .card .vial-image-window {
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+}
+#catalog .card .vial-image-window > img,
+#catalog .card .vial-image-window > .custom-vial-mockup {
+  width:100%; height:100%; min-width:0; min-height:0;
+  max-width:100%; max-height:100%; aspect-ratio:1;
+  object-fit:contain; align-self:center; justify-self:center;
+  transform:none; transform-origin:center center;
+}
+#catalog .card .vial-image-window > .custom-vial-mockup > img {
+  width:100%;height:100%;object-fit:contain;transform:none!important;
+}
+@media (hover:hover) and (pointer:fine) {
+  #catalog .card .vial-image-window:hover > img,
+  #catalog .card .vial-image-window:hover > .custom-vial-mockup {
+    transform-origin:center 70%;transform:translateY(-10%) scale(2.1);
+  }
 }
 </style>
 </head>
